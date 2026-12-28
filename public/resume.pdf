@@ -1,0 +1,155 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /MediaBox [0 0 612 792] /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3518 >>
+stream
+BT
+/F2 20 Tf
+1 0 0 1 54 760 Tm
+(ABHISHEK KUMAR YADAV) Tj
+/F1 11 Tf
+1 0 0 1 54 736 Tm
+(Software Developer | Competitive Programmer) Tj
+/F1 9 Tf
+1 0 0 1 54 720 Tm
+(abhisheky2006mrj@gmail.com | github.com/Abhiraj2406 | linkedin.com/in/abhishekyadav-iet) Tj
+/F2 11 Tf
+1 0 0 1 54 700 Tm
+(EDUCATION) Tj
+/F2 10 Tf
+1 0 0 1 54 685 Tm
+(Institute of Engineering and Technology \(IET\), Lucknow \(2025-2029\)) Tj
+/F1 10 Tf
+1 0 0 1 54 672 Tm
+(B.Tech - Computer Science and Artificial Intelligence) Tj
+/F2 11 Tf
+1 0 0 1 54 652 Tm
+(SUMMARY) Tj
+/F1 9.5 Tf
+1 0 0 1 54 637 Tm
+(Building scalable web applications powered by AI, driven by problem-solving.) Tj
+/F1 9.5 Tf
+1 0 0 1 54 624 Tm
+(Focused on full-stack engineering, algorithmic problem-solving, and open-source software.) Tj
+/F2 11 Tf
+1 0 0 1 54 604 Tm
+(TECHNICAL SKILLS) Tj
+/F1 9.5 Tf
+1 0 0 1 54 589 Tm
+(Programming: C++, Java, JavaScript, TypeScript) Tj
+/F1 9.5 Tf
+1 0 0 1 54 576 Tm
+(Frontend: HTML, CSS, React.js, Next.js, Tailwind CSS, Redux Toolkit) Tj
+/F1 9.5 Tf
+1 0 0 1 54 563 Tm
+(Backend: Node.js, Express.js, MERN Stack, REST APIs, Microservices, JWT Authentication) Tj
+/F1 9.5 Tf
+1 0 0 1 54 550 Tm
+(Databases & Caching: MongoDB, PostgreSQL, Qdrant Vector DB, Redis Caching) Tj
+/F1 9.5 Tf
+1 0 0 1 54 537 Tm
+(AI & Agentic Systems: Multi-Agent AI, LangGraph, LangChain, RAG, Tool Calling, Streaming) Tj
+/F1 9.5 Tf
+1 0 0 1 54 524 Tm
+(Tools & DevOps: Git, GitHub, VS Code, Docker Containerization, AWS Deployment) Tj
+/F2 11 Tf
+1 0 0 1 54 504 Tm
+(PROJECTS) Tj
+/F2 10 Tf
+1 0 0 1 54 489 Tm
+(OpenChat - Multi-Agent AI Platform) Tj
+/F1 9 Tf
+1 0 0 1 54 476 Tm
+(MERN Stack, microservices, LangGraph, LangChain, RAG with Qdrant, Redis, Docker, streaming.) Tj
+/F1 8.5 Tf
+1 0 0 1 54 464 Tm
+(Repo: https://github.com/Abhiraj2406/OpenChat) Tj
+/F2 10 Tf
+1 0 0 1 54 447 Tm
+(Sakshya \(Smart India Hackathon 2026\) - AICTE Verification Platform) Tj
+/F1 9 Tf
+1 0 0 1 54 434 Tm
+(Next.js, TypeScript, PostgreSQL, Prisma ORM, JWT, role-based access, APAAR ID privacy.) Tj
+/F1 8.5 Tf
+1 0 0 1 54 422 Tm
+(Repo: https://github.com/Abhiraj2406/Sakshya- | Demo: https://sakshya-iota.vercel.app) Tj
+/F2 10 Tf
+1 0 0 1 54 405 Tm
+(CareerSync - MERN Job Portal) Tj
+/F1 9 Tf
+1 0 0 1 54 392 Tm
+(MongoDB, Express.js, React, Node.js. Job management, auth, and application tracking.) Tj
+/F1 8.5 Tf
+1 0 0 1 54 380 Tm
+(Repo: https://github.com/Abhiraj2406/CareerSync) Tj
+/F2 10 Tf
+1 0 0 1 54 363 Tm
+(SnapVibe - Social & Image-Sharing Platform) Tj
+/F1 9 Tf
+1 0 0 1 54 350 Tm
+(MERN Stack with JWT auth and ImageKit cloud media handling.) Tj
+/F1 8.5 Tf
+1 0 0 1 54 338 Tm
+(Repo: https://github.com/Abhiraj2406/SnapVibe) Tj
+/F2 11 Tf
+1 0 0 1 54 318 Tm
+(EXPERIENCE) Tj
+/F2 10 Tf
+1 0 0 1 54 303 Tm
+(GSSoC Contributor \(Open Source Program\)) Tj
+/F1 9.5 Tf
+1 0 0 1 54 290 Tm
+(Feature implementation, bug fixes, and collaborative code reviews.) Tj
+/F2 10 Tf
+1 0 0 1 54 274 Tm
+(Freelance Developer \(Independent\)) Tj
+/F1 9.5 Tf
+1 0 0 1 54 261 Tm
+(Built responsive web interfaces and full-stack web applications for clients.) Tj
+/F2 11 Tf
+1 0 0 1 54 241 Tm
+(ACHIEVEMENTS) Tj
+/F1 9.5 Tf
+1 0 0 1 54 226 Tm
+(- IIT BHU Hackathon \(Hack it Out\): Top 12 among 300+ teams.) Tj
+/F1 9.5 Tf
+1 0 0 1 54 213 Tm
+(- Active contributor in GirlScript Summer of Code \(GSSoC\).) Tj
+/F1 9.5 Tf
+1 0 0 1 54 200 Tm
+(- Consistent contest participation on Codeforces, LeetCode, and CodeChef.) Tj
+/F1 9.5 Tf
+1 0 0 1 54 187 Tm
+(- Quality open-source PRs for validation, testing, and debugging.) Tj
+ET
+0.85 0.87 0.90 RG 0.75 w 54 700 m 558 700 l S
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3966
+%%EOF
