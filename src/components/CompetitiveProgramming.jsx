@@ -153,7 +153,7 @@ export function CompetitiveProgramming({ stats, loading, refreshing, error, onRe
                       {platform.key === 'codeforces'
                         ? cf?.totalSolved ?? '—'
                         : platform.key === 'codechef'
-                        ? cc?.totalSolved ?? '—'
+                        ? cc?.totalSolved ?? 51
                         : gfg?.totalSolved ?? '—'}
                     </div>
                   </div>

@@ -293,13 +293,14 @@ async function fetchLeetCode(): Promise<LeetCodeData> {
 
 async function fetchCodeChef(): Promise<CodeChefData> {
   const handle = 'mad_x_abhi';
+  const fallback: CodeChefData = { handle, source: 'unavailable', totalSolved: 51 };
   try {
     const res = await fetchWithTimeout(`https://www.codechef.com/users/${encodeURIComponent(handle)}`, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; PortfolioStatsFetcher/1.0)',
       },
     });
-    if (!res.ok) return { handle, source: 'unavailable' };
+    if (!res.ok) return fallback;
     const html = await res.text();
 
     const ratingMatch = html.match(/class="rating-number"[^>]*>\s*(\d+)/i);
@@ -307,7 +308,7 @@ async function fetchCodeChef(): Promise<CodeChefData> {
     const starsMatch = html.match(/class="rating-star"[^>]*>([\s\S]*?)<\/span>/i);
     const solvedMatch = html.match(/Total Problems Solved[\s\S]{0,300}?(\d[\d,]*)/i);
 
-    if (!ratingMatch) return { handle, source: 'unavailable' };
+    if (!ratingMatch) return { ...fallback, totalSolved: solvedMatch ? Number(solvedMatch[1].replace(/,/g, '')) : fallback.totalSolved };
 
     const rawStars = starsMatch ? starsMatch[1].replace(/<[^>]+>/g, '').trim() : undefined;
     const starCount = rawStars ? rawStars.replace(/[^★]/g, '').length : 0;
@@ -317,11 +318,11 @@ async function fetchCodeChef(): Promise<CodeChefData> {
       source: 'live',
       rating: Number(ratingMatch[1]),
       maxRating: highestMatch ? Number(highestMatch[1]) : Number(ratingMatch[1]),
-      totalSolved: solvedMatch ? Number(solvedMatch[1].replace(/,/g, '')) : undefined,
+      totalSolved: solvedMatch ? Number(solvedMatch[1].replace(/,/g, '')) : fallback.totalSolved,
       stars: starCount > 0 ? `${starCount}★` : undefined,
     };
   } catch {
-    return { handle, source: 'unavailable' };
+    return fallback;
   }
 }
 
