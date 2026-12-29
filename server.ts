@@ -418,7 +418,7 @@ async function fetchGitHub(): Promise<GitHubData> {
   }
 }
 
-async function getPortfolioStats(forceRefresh: boolean): Promise<StatsPayload> {
+export async function getPortfolioStats(forceRefresh: boolean): Promise<StatsPayload> {
   const now = Date.now();
   const isFresh = cachedStats !== null && now - lastFetchTimestamp < CACHE_TTL_MS;
   const isCoolingDown = cachedStats !== null && now - lastFetchTimestamp < REFRESH_COOLDOWN_MS;
@@ -490,7 +490,13 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+const isDirectExecution = process.argv[1]
+  ? path.resolve(process.argv[1]) === __filename
+  : false;
+
+if (isDirectExecution) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
