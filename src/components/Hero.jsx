@@ -4,7 +4,7 @@ import { SafeImage } from './ProjectVisuals';
 
 export function Hero() {
   return (
-    <section id="home" className="border-b border-border-subtle py-16">
+    <section id="home" className="hero-section border-b border-border-subtle py-16">
       <div className="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-4">
           <span className="text-[13px] font-medium text-on-surface-variant">

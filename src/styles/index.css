@@ -39,7 +39,18 @@
     font-family: var(--font-body);
     color: var(--color-on-surface);
     background-color: var(--color-surface);
-    scroll-padding-top: 4.5rem;
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .hero-section {
+    min-height: calc(100vh - 4rem);
+    min-height: calc(100svh - 4rem);
+    display: flex;
+    align-items: center;
   }
 
   :focus-visible {

@@ -34,7 +34,7 @@ export function Navbar() {
           {PROFILE.brand}
         </a>
 
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-6">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -64,7 +64,7 @@ export function Navbar() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border-subtle text-on-surface hover:bg-surface-container transition-colors"
+          className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-border-subtle text-on-surface hover:bg-surface-container transition-colors"
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -73,7 +73,7 @@ export function Navbar() {
       {menuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-border-subtle bg-surface px-gutter-lg py-4 flex flex-col gap-1"
+          className="xl:hidden border-t border-border-subtle bg-surface px-gutter-lg py-4 flex flex-col gap-1"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
