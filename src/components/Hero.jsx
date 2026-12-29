@@ -2,7 +2,7 @@ import { ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../data/profiles';
 import { SafeImage } from './ProjectVisuals';
 
-export function Hero({ onOpenResume }) {
+export function Hero() {
   return (
     <section id="home" className="border-b border-border-subtle py-16">
       <div className="max-w-6xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -26,14 +26,15 @@ export function Hero({ onOpenResume }) {
             >
               View Projects
             </a>
-            <button
-              type="button"
-              onClick={onOpenResume}
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface text-on-surface border border-border-strong text-[14px] font-medium hover:bg-surface-container transition-colors whitespace-nowrap"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>Download Resume</span>
-            </button>
+            </a>
             <a
               href={PROFILE.githubUrl}
               target="_blank"

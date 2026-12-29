@@ -1,5 +1,5 @@
 import { ArrowUpRight, RefreshCw } from 'lucide-react';
-import { CP_PLATFORMS, PROFILE } from '../data/profiles';
+import { CP_PLATFORMS } from '../data/profiles';
 
 function RatingSparkline({ points }) {
   if (!points || points.length < 2) return null;
@@ -57,15 +57,11 @@ export function CompetitiveProgramming({ stats, loading, refreshing, error, onRe
   const cf = stats?.codeforces;
   const lc = stats?.leetcode;
   const cc = stats?.codechef;
-  const gh = stats?.github;
+  const gfg = stats?.gfg;
 
   const cfRating = cf?.rating ?? 1082;
   const cfMaxRating = cf?.maxRating ?? 1082;
 
-  const ghRepos = gh?.publicRepos ?? 19;
-  const ghFollowers = gh?.followers ?? 5;
-  const ghFollowing = gh?.following ?? 6;
-  const ghSelected = gh?.selectedReposCount ?? 5;
 
   const formattedUpdated = stats?.fetchedAt
     ? new Date(stats.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -150,13 +146,26 @@ export function CompetitiveProgramming({ stats, loading, refreshing, error, onRe
                   </span>
                 </div>
 
+                {platform.key !== 'leetcode' && (
+                  <div>
+                    <div className="text-[12px] text-on-surface-variant">Problem Solved</div>
+                    <div className="font-headline text-[24px] leading-[30px] font-semibold text-on-surface font-mono tabular-nums">
+                      {platform.key === 'codeforces'
+                        ? cf?.totalSolved ?? '—'
+                        : platform.key === 'codechef'
+                        ? cc?.totalSolved ?? '—'
+                        : gfg?.totalSolved ?? '—'}
+                    </div>
+                  </div>
+                )}
+
                 {platform.key === 'leetcode' &&
                 lc?.source === 'live' &&
                 typeof lc.totalSolved === 'number' ? (
                   <div className="flex flex-col gap-3">
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <div className="text-[12px] text-on-surface-variant">Solved</div>
+                        <div className="text-[12px] text-on-surface-variant">Problem Solved</div>
                         <div className="font-headline text-[24px] leading-[30px] font-semibold text-on-surface font-mono tabular-nums">
                           {lc.totalSolved}
                         </div>
@@ -220,6 +229,27 @@ export function CompetitiveProgramming({ stats, loading, refreshing, error, onRe
                       <RatingSparkline points={cf.ratingHistory} />
                     )}
                   </div>
+                ) : platform.key === 'gfg' ? (
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border-subtle text-[12px]">
+                    <div>
+                      <div className="text-on-surface-variant">Easy</div>
+                      <div className="font-mono tabular-nums font-medium text-on-surface">
+                        {gfg?.easySolved ?? 39}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-on-surface-variant">Medium</div>
+                      <div className="font-mono tabular-nums font-medium text-on-surface">
+                        {gfg?.mediumSolved ?? 51}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-on-surface-variant">Hard</div>
+                      <div className="font-mono tabular-nums font-medium text-on-surface">
+                        {gfg?.hardSolved ?? 5}
+                      </div>
+                    </div>
+                  </div>
                 ) : platform.key === 'codechef' &&
                   cc?.source === 'live' &&
                   typeof cc.rating === 'number' ? (
@@ -264,58 +294,6 @@ export function CompetitiveProgramming({ stats, loading, refreshing, error, onRe
           })}
         </div>
 
-        <div className="bg-surface border border-border-subtle rounded-md p-gutter-lg flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <h3 className="text-[18px] leading-[26px] font-semibold text-on-surface">
-                GitHub Activity — @{PROFILE.githubHandle}
-              </h3>
-              {gh && (
-                <span className="text-[12px] text-on-surface-variant">
-                  · {gh.source === 'live' ? 'Live' : 'Verified snapshot'}
-                </span>
-              )}
-            </div>
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[14px] font-medium text-on-surface underline underline-offset-4 hover:text-on-surface-variant transition-colors"
-            >
-              <span>View GitHub Profile</span>
-              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-surface-container rounded p-4">
-              <div className="text-[12px] font-medium text-on-surface-variant">
-                Public Repositories
-              </div>
-              <div className="font-headline text-[28px] leading-[34px] font-semibold text-on-surface font-mono tabular-nums mt-1">
-                {ghRepos}
-              </div>
-            </div>
-            <div className="bg-surface-container rounded p-4">
-              <div className="text-[12px] font-medium text-on-surface-variant">Followers</div>
-              <div className="font-headline text-[28px] leading-[34px] font-semibold text-on-surface font-mono tabular-nums mt-1">
-                {ghFollowers}
-              </div>
-            </div>
-            <div className="bg-surface-container rounded p-4">
-              <div className="text-[12px] font-medium text-on-surface-variant">Following</div>
-              <div className="font-headline text-[28px] leading-[34px] font-semibold text-on-surface font-mono tabular-nums mt-1">
-                {ghFollowing}
-              </div>
-            </div>
-            <div className="bg-surface-container rounded p-4">
-              <div className="text-[12px] font-medium text-on-surface-variant">Selected Repos</div>
-              <div className="font-headline text-[28px] leading-[34px] font-semibold text-on-surface font-mono tabular-nums mt-1">
-                {ghSelected}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

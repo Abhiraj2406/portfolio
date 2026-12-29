@@ -7,7 +7,7 @@ import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { ProjectModal, ResumeModal } from './components/Modals';
+import { ProjectModal } from './components/Modals';
 import { Navbar } from './components/Navbar';
 import { OpenSource } from './components/OpenSource';
 import { Projects } from './components/Projects';
@@ -16,7 +16,6 @@ import { fetchCodingProfiles } from './services/codingProfiles';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
-  const [resumeOpen, setResumeOpen] = useState(false);
 
   const [stats, setStats] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
@@ -53,7 +52,7 @@ export default function App() {
       <Navbar />
 
       <main className="flex-1 no-print">
-        <Hero onOpenResume={() => setResumeOpen(true)} />
+        <Hero />
         <About />
         <Skills />
         <Projects onSelectProject={setSelectedProject} />
@@ -81,7 +80,6 @@ export default function App() {
       <Footer />
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

@@ -26,6 +26,7 @@ interface CodeforcesData {
   rank?: string;
   maxRank?: string;
   contestsCount?: number;
+  totalSolved?: number;
   ratingHistory: CodeforcesRatingPoint[];
 }
 
@@ -51,6 +52,16 @@ interface CodeChefData {
   stars?: string;
   globalRank?: number;
   countryRank?: number;
+  totalSolved?: number;
+}
+
+interface GeeksForGeeksData {
+  handle: string;
+  source: 'live' | 'unavailable';
+  totalSolved?: number;
+  easySolved?: number;
+  mediumSolved?: number;
+  hardSolved?: number;
 }
 
 interface GitHubRepo {
@@ -68,8 +79,6 @@ interface GitHubData {
   handle: string;
   source: 'live' | 'snapshot';
   publicRepos: number;
-  followers: number;
-  following: number;
   selectedReposCount: number;
   repos: GitHubRepo[];
 }
@@ -80,6 +89,7 @@ interface StatsPayload {
   codeforces: CodeforcesData;
   leetcode: LeetCodeData;
   codechef: CodeChefData;
+  gfg: GeeksForGeeksData;
   github: GitHubData;
 }
 
@@ -107,9 +117,10 @@ async function fetchCodeforces(): Promise<CodeforcesData> {
   };
 
   try {
-    const [infoRes, ratingRes] = await Promise.all([
+    const [infoRes, ratingRes, statusRes] = await Promise.all([
       fetchWithTimeout(`https://codeforces.com/api/user.info?handles=${encodeURIComponent(handle)}`),
       fetchWithTimeout(`https://codeforces.com/api/user.rating?handle=${encodeURIComponent(handle)}`),
+      fetchWithTimeout(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(handle)}&from=1&count=10000`),
     ]);
 
     if (!infoRes.ok) return fallback;
@@ -152,6 +163,25 @@ async function fetchCodeforces(): Promise<CodeforcesData> {
       }
     }
 
+    let totalSolved: number | undefined;
+    if (statusRes.ok) {
+      const statusJson = await statusRes.json() as {
+        status?: string;
+        result?: Array<{
+          verdict?: string;
+          problem?: { contestId?: number; index?: string };
+        }>;
+      };
+      if (statusJson.status === 'OK' && Array.isArray(statusJson.result)) {
+        const solved = new Set(
+          statusJson.result
+            .filter((submission) => submission.verdict === 'OK' && submission.problem)
+            .map((submission) => `${submission.problem?.contestId ?? ''}-${submission.problem?.index ?? ''}`)
+        );
+        totalSolved = solved.size;
+      }
+    }
+
     return {
       handle,
       source: 'live',
@@ -160,6 +190,7 @@ async function fetchCodeforces(): Promise<CodeforcesData> {
       rank: user.rank,
       maxRank: user.maxRank,
       contestsCount: ratingHistory.length || undefined,
+      totalSolved,
       ratingHistory,
     };
   } catch {
@@ -274,6 +305,7 @@ async function fetchCodeChef(): Promise<CodeChefData> {
     const ratingMatch = html.match(/class="rating-number"[^>]*>\s*(\d+)/i);
     const highestMatch = html.match(/Highest Rating\s*(\d+)/i);
     const starsMatch = html.match(/class="rating-star"[^>]*>([\s\S]*?)<\/span>/i);
+    const solvedMatch = html.match(/Total Problems Solved[\s\S]{0,300}?(\d[\d,]*)/i);
 
     if (!ratingMatch) return { handle, source: 'unavailable' };
 
@@ -285,7 +317,34 @@ async function fetchCodeChef(): Promise<CodeChefData> {
       source: 'live',
       rating: Number(ratingMatch[1]),
       maxRating: highestMatch ? Number(highestMatch[1]) : Number(ratingMatch[1]),
+      totalSolved: solvedMatch ? Number(solvedMatch[1].replace(/,/g, '')) : undefined,
       stars: starCount > 0 ? `${starCount}★` : undefined,
+    };
+  } catch {
+    return { handle, source: 'unavailable' };
+  }
+}
+
+async function fetchGeeksForGeeks(): Promise<GeeksForGeeksData> {
+  const handle = 'madxabhi';
+  try {
+    const res = await fetchWithTimeout(`https://gfg-stats.tashif.codes/${encodeURIComponent(handle)}`);
+    if (!res.ok) return { handle, source: 'unavailable' };
+    const data = await res.json() as {
+      totalProblemsSolved?: unknown;
+      Easy?: unknown;
+      Medium?: unknown;
+      Hard?: unknown;
+    };
+    const totalSolved = Number(data.totalProblemsSolved);
+    if (!Number.isFinite(totalSolved)) return { handle, source: 'unavailable' };
+    return {
+      handle,
+      source: 'live',
+      totalSolved,
+      easySolved: Number.isFinite(Number(data.Easy)) ? Number(data.Easy) : undefined,
+      mediumSolved: Number.isFinite(Number(data.Medium)) ? Number(data.Medium) : undefined,
+      hardSolved: Number.isFinite(Number(data.Hard)) ? Number(data.Hard) : undefined,
     };
   } catch {
     return { handle, source: 'unavailable' };
@@ -298,8 +357,6 @@ async function fetchGitHub(): Promise<GitHubData> {
     handle,
     source: 'snapshot',
     publicRepos: 19,
-    followers: 5,
-    following: 6,
     selectedReposCount: 5,
     repos: [],
   };
@@ -317,8 +374,6 @@ async function fetchGitHub(): Promise<GitHubData> {
     if (!profileRes.ok) return fallback;
     const profile = await profileRes.json() as {
       public_repos?: number;
-      followers?: number;
-      following?: number;
     };
 
     let repos: GitHubRepo[] = [];
@@ -355,8 +410,6 @@ async function fetchGitHub(): Promise<GitHubData> {
       handle,
       source: 'live',
       publicRepos: typeof profile.public_repos === 'number' ? profile.public_repos : fallback.publicRepos,
-      followers: typeof profile.followers === 'number' ? profile.followers : fallback.followers,
-      following: typeof profile.following === 'number' ? profile.following : fallback.following,
       selectedReposCount: repos.length > 0 ? Math.min(repos.length, 5) : 5,
       repos,
     };
@@ -374,10 +427,11 @@ async function getPortfolioStats(forceRefresh: boolean): Promise<StatsPayload> {
     return cachedStats as StatsPayload;
   }
 
-  const [codeforces, leetcode, codechef, github] = await Promise.all([
+  const [codeforces, leetcode, codechef, gfg, github] = await Promise.all([
     fetchCodeforces(),
     fetchLeetCode(),
     fetchCodeChef(),
+    fetchGeeksForGeeks(),
     fetchGitHub(),
   ]);
 
@@ -387,6 +441,7 @@ async function getPortfolioStats(forceRefresh: boolean): Promise<StatsPayload> {
     codeforces,
     leetcode,
     codechef,
+    gfg,
     github,
   };
   lastFetchTimestamp = now;

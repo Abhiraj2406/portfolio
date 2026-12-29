@@ -13,8 +13,9 @@ export const PROFILE = {
   githubHandle: 'Abhiraj2406',
   linkedinUrl: 'https://www.linkedin.com/in/abhishekyadav-iet/',
   linkedinLabel: 'linkedin.com/in/abhishekyadav-iet',
-  resumeUrl: '/resume.pdf',
-  photoUrl: 'https://ik.imagekit.io/madxraj/portfolio%20phot.png?updatedAt=1798468015333',
+  resumeUrl: 'https://ik.imagekit.io/madxraj/abhishek%20cv.pdf?updatedAt=1798469969452',
+  photoUrl:
+    'https://ik.imagekit.io/madxraj/portfolio%20phot.png?updatedAt=1798468015333',
   education: {
     period: '2025–2029',
     institution: 'Institute of Engineering and Technology (IET), Lucknow',
@@ -60,40 +61,3 @@ export const CP_PLATFORMS = [
   },
 ];
 
-export const RESUME_TEXT = `ABHISHEK KUMAR YADAV
-Software Developer | Competitive Programmer
-Email: abhisheky2006mrj@gmail.com
-GitHub: https://github.com/Abhiraj2406
-LinkedIn: https://www.linkedin.com/in/abhishekyadav-iet/
-
-EDUCATION
-Institute of Engineering and Technology (IET), Lucknow (2025–2029)
-B.Tech — Computer Science and Artificial Intelligence
-
-SUMMARY
-Building scalable web applications powered by AI, driven by problem-solving. B.Tech Computer Science and Artificial Intelligence student focused on full-stack engineering, algorithmic problem-solving, and open-source software.
-
-TECHNICAL SKILLS
-- Programming: C++, Java, JavaScript, TypeScript
-- Frontend: HTML, CSS, React.js, Next.js, Tailwind CSS, Redux Toolkit
-- Backend & Architecture: Node.js, Express.js, MERN Stack, REST APIs, Microservices Architecture, JWT Authentication, File Upload & Document Processing
-- Database & Caching: MongoDB, PostgreSQL, Qdrant Vector Database, Redis Caching
-- AI & Agentic Systems: Artificial Intelligence, AI/ML Fundamentals, Multi-Agent AI System, LangGraph, LangChain, RAG (Retrieval-Augmented Generation), AI Tool Calling, Streaming AI Responses
-- Tools & DevOps: Git, GitHub, VS Code, Docker Containerization, AWS Deployment
-
-PROJECTS
-- OpenChat: Multi-Agent AI Platform using MERN Stack, microservices architecture, LangGraph, LangChain, RAG with Qdrant, Redis caching, Docker, and streaming responses. (https://github.com/Abhiraj2406/OpenChat)
-- Sakshya (Smart India Hackathon 2026): AICTE Student Data Management & Verification Platform using Next.js, TypeScript, PostgreSQL, Prisma ORM, JWT, Node.js, Tailwind CSS. (https://github.com/Abhiraj2406/Sakshya- | https://sakshya-iota.vercel.app)
-- CareerSync: MERN-based job portal connecting job seekers and recruiters with secure authentication, job management, and application tracking. (https://github.com/Abhiraj2406/CareerSync)
-- SnapVibe: MERN social and image-sharing platform with JWT authentication and ImageKit media handling. (https://github.com/Abhiraj2406/SnapVibe)
-
-EXPERIENCE
-- GSSoC Contributor (Open Source Program): Feature implementation, bug fixes, and collaborative code reviews.
-- Freelance Developer (Independent): Built responsive web interfaces and full-stack web applications tailored to client specifications.
-
-ACHIEVEMENTS
-- IIT BHU Hackathon — "Hack it Out": Secured Top 12 position among 300+ teams.
-- Active contributor in GirlScript Summer of Code (GSSoC).
-- Consistent competitive programming participation across Codeforces, LeetCode, and CodeChef.
-- Maintained quality open-source pull requests for validation, testing, and debugging.
-`;

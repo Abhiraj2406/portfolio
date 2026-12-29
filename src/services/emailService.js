@@ -4,7 +4,7 @@ import { PROFILE } from '../data/profiles';
 const EMAILJS_SERVICE_ID =
   import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_q2sp73f';
 const EMAILJS_TEMPLATE_ID =
-  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_89l69a2';
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_uxho1vf';
 const EMAILJS_PUBLIC_KEY =
   import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'r5FFQaokHr1efrSNh';
 

@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profiles';
-import { buildMailtoHref, sendContactEmail } from '../services/emailService';
+import { sendContactEmail } from '../services/emailService';
 
 export function Contact() {
   const [name, setName] = useState('');
@@ -11,30 +11,6 @@ export function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ kind: 'idle', text: '' });
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  const mailtoHref = useMemo(
-    () => buildMailtoHref({ name, email, subject, message }),
-    [name, email, subject, message]
-  );
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = PROFILE.email;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      textarea.remove();
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmedName = name.trim();
@@ -89,7 +65,7 @@ export function Contact() {
       const msg =
         err instanceof Error && err.message
           ? err.message
-          : 'Unable to send right now. Please use Open Email App.';
+          : 'Unable to send right now. Please try again later.';
       setStatus({ kind: 'error', text: msg });
     } finally {
       setSubmitting(false);
@@ -109,30 +85,13 @@ export function Contact() {
           </p>
 
           <div className="flex flex-col gap-3 pt-2">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div>
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="text-[14px] font-medium text-on-surface underline underline-offset-4 hover:text-on-surface-variant transition-colors"
               >
                 {PROFILE.email}
               </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-border-strong bg-surface-container text-on-surface text-[12px] font-medium hover:bg-border-subtle transition-colors"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-success" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
             </div>
 
             <a
@@ -253,12 +212,6 @@ export function Contact() {
             >
               {submitting ? 'Sending…' : 'Send Message'}
             </button>
-            <a
-              href={mailtoHref}
-              className="inline-flex items-center justify-center px-4 py-2.5 rounded border border-border-strong bg-surface text-on-surface text-[14px] font-medium hover:bg-surface-container transition-colors whitespace-nowrap"
-            >
-              Open Email App
-            </a>
           </div>
         </form>
       </div>

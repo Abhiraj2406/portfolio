@@ -16,8 +16,9 @@ export const PROJECTS = [
     ],
     stack: ['MERN Stack', 'Multi-Agent AI', 'LangGraph', 'RAG & Qdrant', 'Redis', 'Docker'],
     githubUrl: 'https://github.com/Abhiraj2406/OpenChat',
+    imageUrl:
+      'https://ik.imagekit.io/madxraj/Gemini_Generated_Image_ce621e0a9ff833a5.png',
     imageAlt: 'OpenChat Multi-Agent AI Platform architecture diagram',
-    hasCustomVisual: true,
   },
   {
     id: 'sakshya',
@@ -46,8 +47,7 @@ export const PROJECTS = [
     ],
     githubUrl: 'https://github.com/Abhiraj2406/Sakshya-',
     liveUrl: 'https://sakshya-iota.vercel.app',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDnlemLzcbrTSdDkeNOI-8wvf3moX-YaJynLSjkxOWZA9PlZbCee09e4QwxWpfm-qAu-DsYDgKUDFGvLqLcysVmnhEMbfEXA0P5sH__Pu4W9_EAIV9CiLkeMor7cqDSmvHWYhcBtuX5p3EoxQpjruHU5AT6SGM7LncROdgS6eb046SuEggIN7vU5mm8kKLK8mKKPzB82QLgKUJ1Qtdzl1Ns_fMTpB2I7wKO7uIpEAlQDxIgktUmmx1R',
+    imageUrl: 'https://ik.imagekit.io/madxraj/image_2.png',
     imageAlt: 'Sakshya AICTE Student Data Management and Verification Platform interface',
   },
   {
@@ -67,8 +67,7 @@ export const PROJECTS = [
     ],
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
     githubUrl: 'https://github.com/Abhiraj2406/CareerSync',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAADugIQzwUiDYu_9fPChPXTMDfmNEtPVVWJCU9-DzACpZCkYWsg03iWai8wzeFIaXVPX4vMFa-udTpGsVWYXK4R3Xcb5x9zEtGHjhShBIz-LZvsz0At9YEgI-npAs5xRZclm-sjKJ6zJn8oy9ZNA0CBdoqs0jvZJ-DsGI4QKF8CqqqOgsW6JfnPYHuhlAtyESsKPF0VqG2SD6M78_7l7hPcVqNcu4aD8Tqs2iAEYWCya7EomdykYflwU8Ypw',
+    imageUrl: 'https://ik.imagekit.io/madxraj/image_3.png',
     imageAlt: 'CareerSync job portal interface',
   },
   {
@@ -88,8 +87,7 @@ export const PROJECTS = [
     ],
     stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'ImageKit', 'JWT'],
     githubUrl: 'https://github.com/Abhiraj2406/SnapVibe',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrATez-JmyF-NZF74AHgb5N8RvOU3ZddaldDN_nzq4wSUlIHx79JXpdMuRKdva61MwUcJ9U_xTrE2wpJZdJYXlhMpK6OWwRsJff-j7xid8VbakqxSi2bU4RaMZ6iOdbquD8YRAjqwLecmzch5j9BheabUklnUFC0GcJMP6hBI75ghGGLqb7JerKwFMhTCv4Cp03VTcZyapSDSOewX7-S5KeXmzKJmt-Y6JouWKAsCfU8RLQbcr95TcimcQ',
+    imageUrl: 'https://ik.imagekit.io/madxraj/image_1.png',
     imageAlt: 'SnapVibe social platform interface',
   },
 ];

@@ -1,105 +1,105 @@
-# Portfolio
+# Abhishek Kumar Yadav - Portfolio
 
-A modern, responsive personal portfolio built with **React, Vite, and TypeScript**. It showcases my projects, technical skills, professional experience, open-source contributions, competitive programming profiles, achievements, and education.
+> Personal portfolio for my work in software development, competitive programming, and open source.
 
-## ✨ Features
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)](https://vite.dev/)
 
-- Modern and responsive design
-- Modular and reusable React components
-- Projects showcase with dedicated project visuals
-- Technical skills and experience sections
-- Competitive programming profiles
-- Open-source contributions
-- Achievements and education
-- Contact section with email integration
-- Interactive modals
-- Custom scroll hooks
-- Organized and scalable architecture
+## About
 
-## 🛠️ Tech Stack
+This responsive portfolio brings together my projects, skills, experience, open-source work, education, and coding profiles. It also includes live platform statistics and a contact form.
 
-- React.js
-- TypeScript
-- Vite
-- JavaScript
-- CSS3
-- HTML5
+## Features
 
-## 📁 Project Structure
+- Responsive, single-page layout with section navigation
+- Project cards with detailed project modals
+- Skills, experience, achievements, and education sections
+- Live coding-profile statistics for LeetCode, Codeforces, CodeChef, and GeeksforGeeks
+- Open-source project highlights and GitHub repositories
+- Resume link and contact form with EmailJS
+- Server-side stats API with cached platform data
 
-```text
-portfolio/
-├── public/
-│   ├── icons/
-│   ├── images/
-│   └── resume.pdf
-├── src/
-│   ├── components/
-│   ├── data/
-│   ├── hooks/
-│   ├── services/
-│   ├── styles/
-│   ├── App.jsx
-│   └── main.jsx
-├── .env.example
-├── .gitignore
-├── index.html
-├── metadata.json
-├── package.json
-├── server.ts
-├── tsconfig.json
-└── vite.config.ts
-```
+## Tech stack
 
-## 🚀 Getting Started
+| Area | Tools |
+| --- | --- |
+| Front end | React, Vite, Tailwind CSS |
+| Server | Express, TypeScript, `tsx` |
+| Icons | Lucide React |
+| Contact form | EmailJS |
 
-### 1. Clone the repository
+## Run locally
+
+### Requirements
+
+- Node.js
+- npm (or Bun)
+
+### Install and start
 
 ```bash
 git clone https://github.com/Abhiraj2406/portfolio.git
-```
-
-### 2. Navigate to the project
-
-```bash
 cd portfolio
-```
-
-### 3. Install dependencies
-
-```bash
 npm install
-```
-
-### 4. Configure environment variables
-
-Copy `.env.example` to `.env` and add the required configuration.
-
-### 5. Run the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL shown in your terminal.
+Open the local address printed in the terminal. The development command starts the Express server and Vite together.
 
-## 📌 Customization
+With Bun, install dependencies with `bun install`, then run `bun run dev`.
 
-- Update personal information in the components.
-- Modify projects in `src/data/projects.js`.
+## Available scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build in `dist/` |
+| `npm start` | Starts the server |
+| `npm run preview` | Previews the Vite production build |
+| `npm run lint` | Runs the TypeScript check |
+
+## Email configuration
+
+The contact form uses EmailJS. It has default configuration values in `src/services/emailService.js`. To use your own EmailJS account, add these optional variables to a local `.env` file:
+
+```env
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+## Project structure
+
+```text
+.
+├── public/                 # Static assets
+├── src/
+│   ├── components/         # Portfolio sections and modals
+│   ├── data/               # Profile, projects, skills, and experience
+│   ├── hooks/              # Shared React hooks
+│   ├── services/           # Email and coding-profile API clients
+│   ├── styles/             # Global styles and Tailwind theme
+│   ├── App.jsx
+│   └── main.jsx
+├── server.ts               # Express server and stats API
+├── package.json
+└── vite.config.ts
+```
+
+## Customize
+
+- Edit personal details and coding-profile links in `src/data/profiles.js`.
+- Update project entries in `src/data/projects.js`.
 - Update skills in `src/data/skills.js`.
-- Manage experience in `src/data/experience.js`.
-- Configure coding profiles in `src/data/profiles.js`.
-- Add images and icons inside `public/`.
-- Replace `public/resume.pdf` with your resume.
+- Update experience and achievements in `src/data/experience.js`.
+- Replace the profile image and update the resume URL in `src/data/profiles.js`.
 
-## 👨‍💻 Author
+## Connect
 
-**Abhishek Kumar Yadav**
-
-- GitHub: [@Abhiraj2406](https://github.com/Abhiraj2406)
-- LinkedIn: [Abhishek Yadav](https://www.linkedin.com/in/abhishekyadav-iet/)
+- [GitHub](https://github.com/Abhiraj2406)
+- [LinkedIn](https://www.linkedin.com/in/abhishekyadav-iet/)
+- [Email](mailto:abhisheky2006mrj@gmail.com)
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+Made by **Abhishek Kumar Yadav**.

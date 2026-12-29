@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECT_FILTERS, PROJECTS } from '../data/projects';
-import { OpenChatArchitecturePreview, SafeImage } from './ProjectVisuals';
+import { SafeImage } from './ProjectVisuals';
 
 export function Projects({ onSelectProject }) {
   const [projectFilter, setProjectFilter] = useState('All');
@@ -66,16 +66,12 @@ export function Projects({ onSelectProject }) {
                 className="block w-full text-left focus-visible:outline-offset-[-2px]"
                 aria-label={`Inspect ${project.title} details`}
               >
-                {project.hasCustomVisual ? (
-                  <OpenChatArchitecturePreview />
-                ) : (
-                  <SafeImage
-                    src={project.imageUrl}
-                    alt={project.imageAlt}
-                    fallbackTitle={project.title}
-                    className="w-full h-52 object-cover border-b border-border-subtle"
-                  />
-                )}
+                <SafeImage
+                  src={project.imageUrl}
+                  alt={project.imageAlt}
+                  fallbackTitle={project.title}
+                  className="w-full h-52 object-cover border-b border-border-subtle"
+                />
               </button>
 
               <div className="p-gutter-lg flex flex-col gap-4 flex-1">

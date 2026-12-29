@@ -11,6 +11,9 @@ export function Footer() {
           <div className="text-[14px] leading-[22px] text-on-surface-variant">
             {PROFILE.headline}
           </div>
+          <div className="text-[12px] leading-[18px] font-medium font-mono text-on-surface-variant">
+            Simple is Sexy
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
@@ -36,7 +39,7 @@ export function Footer() {
             {PROFILE.email}
           </a>
           <span className="text-[12px] font-medium font-mono tabular-nums text-on-surface-variant">
-            © 2026 {PROFILE.fullName}
+            &copy; 2026 {PROFILE.fullName}
           </span>
         </div>
       </div>
