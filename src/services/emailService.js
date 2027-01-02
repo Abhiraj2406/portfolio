@@ -2,11 +2,11 @@ import emailjs from '@emailjs/browser';
 import { PROFILE } from '../data/profiles';
 
 const EMAILJS_SERVICE_ID =
-  import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_q2sp73f';
+  import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID =
-  import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_uxho1vf';
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID ;
 const EMAILJS_PUBLIC_KEY =
-  import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'r5FFQaokHr1efrSNh';
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 export function buildMailtoHref({ name = '', email = '', subject = '', message = '' }) {
   const cleanSubject = subject.trim() || 'Portfolio Contact';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Laptop, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/profiles';
 import { useScroll } from '../hooks/useScroll';
 
@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-export function Navbar() {
+export function Navbar({ theme, onThemeChange }) {
   const { activeId, isScrolled } = useScroll(SECTION_IDS);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -59,6 +59,21 @@ export function Navbar() {
           })}
         </nav>
 
+        <label className="hidden xl:flex items-center gap-2 text-on-surface-variant">
+          {theme === 'dark' ? <Moon aria-hidden="true" className="w-4 h-4" /> : theme === 'light' ? <Sun aria-hidden="true" className="w-4 h-4" /> : <Laptop aria-hidden="true" className="w-4 h-4" />}
+          <span className="sr-only">Color theme</span>
+          <select
+            value={theme}
+            onChange={(event) => onThemeChange(event.target.value)}
+            aria-label="Color theme"
+            className="bg-surface text-on-surface border border-border-subtle rounded px-2 py-1.5 text-sm"
+          >
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -75,6 +90,22 @@ export function Navbar() {
           aria-label="Mobile Navigation"
           className="xl:hidden border-t border-border-subtle bg-surface px-gutter-lg py-4 flex flex-col gap-1"
         >
+          <label className="flex items-center justify-between gap-3 px-3 pb-3 text-sm text-on-surface-variant">
+            <span className="inline-flex items-center gap-2">
+              {theme === 'dark' ? <Moon aria-hidden="true" className="w-4 h-4" /> : theme === 'light' ? <Sun aria-hidden="true" className="w-4 h-4" /> : <Laptop aria-hidden="true" className="w-4 h-4" />}
+              Color theme
+            </span>
+            <select
+              value={theme}
+              onChange={(event) => onThemeChange(event.target.value)}
+              aria-label="Color theme"
+              className="bg-surface text-on-surface border border-border-subtle rounded px-2 py-1.5"
+            >
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (

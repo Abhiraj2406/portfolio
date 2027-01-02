@@ -15,6 +15,14 @@ import { Skills } from './components/Skills';
 import { fetchCodingProfiles } from './services/codingProfiles';
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      return ['system', 'light', 'dark'].includes(savedTheme) ? savedTheme : 'system';
+    } catch {
+      return 'system';
+    }
+  });
   const [selectedProject, setSelectedProject] = useState(null);
 
   const [stats, setStats] = useState(null);
@@ -45,11 +53,35 @@ export default function App() {
     loadStats(false);
   }, [loadStats]);
 
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      const resolvedTheme = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme;
+      document.documentElement.dataset.theme = resolvedTheme;
+      document.documentElement.style.colorScheme = resolvedTheme;
+    };
+
+    applyTheme();
+    if (theme === 'system') {
+      media.addEventListener('change', applyTheme);
+      return () => media.removeEventListener('change', applyTheme);
+    }
+  }, [theme]);
+
+  const changeTheme = (nextTheme) => {
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem('portfolio-theme', nextTheme);
+    } catch {
+      // Theme still changes for this session when storage is unavailable.
+    }
+  };
+
   const liveRepos = stats?.github?.repos ?? [];
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface">
-      <Navbar />
+      <Navbar theme={theme} onThemeChange={changeTheme} />
 
       <main className="flex-1 no-print">
         <Hero />
